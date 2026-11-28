@@ -7,8 +7,11 @@ on:
     branches: [main]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  # Cancel superseded pull request runs only; every push to main finishes.
+  # Pull requests: one group per branch, superseded runs are cancelled.
+  # Pushes to main: one group per commit, so no main run is cancelled or dropped.
+  group:
+    ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref
+    || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
