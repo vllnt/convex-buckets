@@ -51,6 +51,8 @@ TSDoc comments.
   `vite/client` types need `vite` as a direct dev dependency. On convex 1.45,
   use `convex-test` 0.0.71 or older; 0.0.72 and newer require `convex@^1.46.0`
   and fail strict `tsc` against convex 1.45.
+- The README Install line now adds `typescript` as a dev dependency, so
+  `convex dev` type-checks your `convex/` functions.
 - The README links `CONTRIBUTING.md` by absolute URL, because that file is not
   in the package. Related packages lists none: no other package works with this
   one in code through a dependency, a shared test or an example.
