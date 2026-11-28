@@ -48,6 +48,13 @@ input, boundary).
 - Ensure all checks pass:
   `pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build`
 
+## Dependencies
+
+Dependency updates are a manual pass under the 7-day rule: pnpm installs no
+release younger than 7 days (`minimumReleaseAge` in `pnpm-workspace.yaml`,
+`@vllnt/*` excluded). No update bot runs on this repository; GitHub's own
+security alerts stay on.
+
 ## Releases
 
 Maintainers only. Every publish runs in `.github/workflows/publish.yml` with npm
