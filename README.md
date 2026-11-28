@@ -22,7 +22,11 @@ before writing code against this package.
 
 ```bash
 pnpm add @vllnt/convex-buckets
+pnpm add -D typescript
 ```
+
+`convex dev` type-checks your `convex/` functions with `typescript`; without it,
+that check is skipped silently.
 
 ## Quick start
 
