@@ -54,10 +54,9 @@ TSDoc comments.
 - The README links `CONTRIBUTING.md` by absolute URL, because that file is not
   in the package. Related packages lists none: no other package works with this
   one in code through a dependency, a shared test or an example.
-- Canary builds (`canary` dist-tag) now publish on every push to `main` that
-  touches the package or its shipped docs.
-- Internal only: more CI checks, behaviour tests and tooling, and a 7-day
-  minimum release age for dependencies.
+- Canary builds (`canary` dist-tag) now publish on every push to `main`.
+- Internal only: more CI checks, behaviour tests and tooling, a 7-day minimum
+  release age for dependencies, and pnpm set up through Corepack in CI.
 
 ## [0.1.0] - 2026-11-23
 
