@@ -60,6 +60,8 @@ TSDoc comments.
 - Internal only: more CI checks, behaviour tests and tooling, a 7-day minimum
   release age for dependencies, pnpm set up through Corepack in CI, and no
   update bot.
+- Internal: the dev-only minimatch override moves to 11.0.9 (fixes
+  GHSA-cf2h-pxjq-68xw in dev tooling; the published package is unchanged).
 
 ## [0.1.0] - 2026-11-23
 
