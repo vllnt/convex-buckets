@@ -3,6 +3,8 @@
 TypeScript Convex component for short-lived groups such as matches, lobbies and
 rooms: capacity-limited joins, open/locked/closed lifecycle, batched erase.
 
+![Buckets — @vllnt/convex-buckets](https://raw.githubusercontent.com/vllnt/convex-buckets/main/.github/assets/thumbnail.png)
+
 ## For coding agents
 
 Docs for the installed version are in `node_modules/@vllnt/convex-buckets/`:
