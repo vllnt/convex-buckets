@@ -21,9 +21,9 @@ export const open = mutation({
   },
   handler: (ctx, a) =>
     buckets.open(ctx, {
-      bucketRef: a.bucketRef,
-      capacity: a.capacity,
-      scope: a.scope,
+      ...(a.bucketRef === undefined ? {} : { bucketRef: a.bucketRef }),
+      ...(a.capacity === undefined ? {} : { capacity: a.capacity }),
+      ...(a.scope === undefined ? {} : { scope: a.scope }),
     }),
   returns: v.string(),
 });

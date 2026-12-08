@@ -76,6 +76,15 @@ function parseBatch(batch: number | undefined): number {
   return Math.min(raw, MAX_ERASE_BATCH);
 }
 
+function requireCapacity(capacity: number | undefined): void {
+  if (
+    capacity !== undefined &&
+    (!Number.isSafeInteger(capacity) || capacity < 1)
+  ) {
+    fail("INVALID_CAPACITY", "capacity must be a positive integer");
+  }
+}
+
 /** Creates an `open` bucket; see `Buckets.open`. */
 export const open = mutation({
   args: {
@@ -85,12 +94,7 @@ export const open = mutation({
   },
   handler: async (ctx, arguments_) => {
     requireRef(arguments_.scope, "scope");
-    if (
-      arguments_.capacity !== undefined &&
-      (!Number.isSafeInteger(arguments_.capacity) || arguments_.capacity < 1)
-    ) {
-      fail("INVALID_CAPACITY", "capacity must be a positive integer");
-    }
+    requireCapacity(arguments_.capacity);
     const bucketRef = arguments_.bucketRef ?? crypto.randomUUID();
     requireRef(bucketRef, "bucketRef");
     const existing = await findBucket(ctx, {
@@ -105,7 +109,9 @@ export const open = mutation({
     }
     await ctx.db.insert("buckets", {
       bucketRef,
-      capacity: arguments_.capacity,
+      ...(arguments_.capacity === undefined
+        ? {}
+        : { capacity: arguments_.capacity }),
       memberCount: 0,
       openedAt: Date.now(),
       scope: arguments_.scope,

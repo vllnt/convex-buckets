@@ -33,9 +33,9 @@ export const get = query({
     }
     return {
       bucketRef: bucket.bucketRef,
-      capacity: bucket.capacity,
-      closedAt: bucket.closedAt,
-      lockedAt: bucket.lockedAt,
+      ...(bucket.capacity === undefined ? {} : { capacity: bucket.capacity }),
+      ...(bucket.closedAt === undefined ? {} : { closedAt: bucket.closedAt }),
+      ...(bucket.lockedAt === undefined ? {} : { lockedAt: bucket.lockedAt }),
       memberCount: bucket.memberCount,
       openedAt: bucket.openedAt,
       status: bucket.status,

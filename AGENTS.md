@@ -38,3 +38,12 @@ src/
   `scripts/check-documentation.mjs`, run by `pnpm test:package`. Every README
   `ts` example type-checks against the packed package; the Testing example
   also runs under Vitest.
+
+## Foundation
+
+This package follows @vllnt/typescript and @vllnt/eslint-config strictly. Never
+turn off a tsconfig flag, add a local rule override or ignore, or use an inline
+eslint config to get green. A disable comment is for one line, names the rule
+and gives a reason (`// eslint-disable-next-line <rule> -- <why>`). If a rule is
+wrong, fix it in @vllnt/eslint-config. `pnpm lint` and `pnpm typecheck` pass
+with zero warnings.
