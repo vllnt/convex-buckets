@@ -134,8 +134,10 @@ export class Buckets {
    */
   open(ctx: RunMutationCtx, options: OpenOptions = {}): Promise<string> {
     return ctx.runMutation(this.component.mutations.open, {
-      bucketRef: options.bucketRef,
-      capacity: options.capacity,
+      ...(options.bucketRef === undefined
+        ? {}
+        : { bucketRef: options.bucketRef }),
+      ...(options.capacity === undefined ? {} : { capacity: options.capacity }),
       scope: this.scopeOf(options.scope),
     });
   }
@@ -145,6 +147,7 @@ export class Buckets {
    * `{ joined: false, reason }` with `missing`, `locked`, `closed`,
    * `already_member` or `full`; it does not throw for these.
    */
+  // eslint-disable-next-line max-params -- published positional signature; an options object waits for the next major
   join(
     ctx: RunMutationCtx,
     bucketRef: string,
@@ -162,6 +165,7 @@ export class Buckets {
    * Removes `subjectRef` from an `open` or `locked` bucket. Returns `false`
    * when the bucket is missing or closed, or the subject is not a member.
    */
+  // eslint-disable-next-line max-params -- published positional signature; an options object waits for the next major
   leave(
     ctx: RunMutationCtx,
     bucketRef: string,
@@ -222,6 +226,7 @@ export class Buckets {
    * `{ cursor: null, numItems }` (1..500) and pass `continueCursor` until
    * `isDone`.
    */
+  // eslint-disable-next-line max-params -- published positional signature; an options object waits for the next major
   paginateMembers(
     ctx: RunQueryCtx,
     bucketRef: string,
@@ -240,6 +245,7 @@ export class Buckets {
    * 500). It does not say whether more exist; use `paginateMembers` for all
    * members.
    */
+  // eslint-disable-next-line max-params -- published positional signature; an options object waits for the next major
   listMembers(
     ctx: RunQueryCtx,
     bucketRef: string,
@@ -248,7 +254,7 @@ export class Buckets {
   ): Promise<MemberState[]> {
     return ctx.runQuery(this.component.queries.listMembers, {
       bucketRef,
-      limit,
+      ...(limit === undefined ? {} : { limit }),
       scope: this.scopeOf(scope),
     });
   }
@@ -258,6 +264,7 @@ export class Buckets {
    * and schedules the rest. Returns the rows this call deleted, not the
    * total. Erasure has finished when `get` returns `null`.
    */
+  // eslint-disable-next-line max-params -- published positional signature; an options object waits for the next major
   eraseBucket(
     ctx: RunMutationCtx,
     bucketRef: string,
@@ -265,7 +272,7 @@ export class Buckets {
     batch?: number,
   ): Promise<number> {
     return ctx.runMutation(this.component.mutations.eraseBucket, {
-      batch,
+      ...(batch === undefined ? {} : { batch }),
       bucketRef,
       scope: this.scopeOf(scope),
     });
@@ -275,6 +282,7 @@ export class Buckets {
    * Deletes up to `batch` of the subject's memberships in the scope (default
    * 200, max 500) and schedules nothing. Repeat until it returns `0`.
    */
+  // eslint-disable-next-line max-params -- published positional signature; an options object waits for the next major
   eraseSubject(
     ctx: RunMutationCtx,
     subjectRef: string,
@@ -282,7 +290,7 @@ export class Buckets {
     batch?: number,
   ): Promise<number> {
     return ctx.runMutation(this.component.mutations.eraseSubject, {
-      batch,
+      ...(batch === undefined ? {} : { batch }),
       scope: this.scopeOf(scope),
       subjectRef,
     });
